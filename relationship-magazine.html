@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samia & Ayaz - Our Story</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #E91E63;
+            --primary-purple: #9C27B0;
+            --cyan: #00BCD4;
+            --soft-pink: #FFE5F1;
+            --soft-purple: #F3E5F5;
+            --soft-cyan: #E0F7FA;
+            --light-bg: #FDF8FB;
+            --white: #FFFFFF;
+            --text-dark: #4A148C;
+            --text-gray: #757575;
+            --accent-gold: #FFD700;
+            --cloud-pink: #FFD6E8;
+            --sparkle: #E1BEE7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #FFF5F7 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Page Wrapper */
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Elements */
+        .sparkles {
+            position: absolute;
+            font-size: 20px;
+            color: var(--sparkle);
+            opacity: 0.6;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        .dots-pattern {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        /* Cloud decoration */
+        .clouds {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            opacity: 0.4;
+        }
+
+        .cloud {
+            width: 100px;
+            height: 50px;
+            background: var(--cloud-pink);
+            border-radius: 50px;
+            position: relative;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: var(--cloud-pink);
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud::after {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            right: 10px;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            text-align: center;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--primary-pink);
+            margin: 20px 0;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--primary-purple);
+            font-style: italic;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .stars {
+            font-size: 28px;
+            color: var(--accent-gold);
+            margin: 30px 0;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        /* Date Cards */
+        .date-card {
+            background: linear-gradient(135deg, var(--soft-pink), #FFF);
+            border: 3px solid var(--primary-pink);
+            border-radius: 30px;
+            padding: 25px 40px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .date-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.3);
+        }
+
+        .date-card.purple {
+            background: linear-gradient(135deg, var(--soft-purple), #FFF);
+            border-color: var(--primary-purple);
+            box-shadow: 0 10px 30px rgba(156, 39, 176, 0.2);
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+
+        .date-card:hover.purple {
+            box-shadow: 0 15px 40px rgba(156, 39, 176, 0.3);
+        }
+
+        .date-icon {
+            font-size: 32px;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+
+        .date-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-pink);
+        }
+
+        .date-card.purple .date-text {
+            color: var(--primary-purple);
+        }
+
+        .date-label {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        .connector {
+            font-size: 20px;
+            color: var(--primary-pink);
+            font-style: italic;
+            font-weight: 600;
+            margin: 20px 0;
+            position: relative;
+            animation: fadeInUp 1s ease-out 1.05s both;
+        }
+
+        .connector::before,
+        .connector::after {
+            content: '♥';
+            position: absolute;
+            font-size: 16px;
+            color: var(--primary-pink);
+            opacity: 0.6;
+        }
+
+        .connector::before {
+            left: -30px;
+        }
+
+        .connector::after {
+            right: -30px;
+        }
+
+        /* Stats Card */
+        .stats-main-card {
+            background: linear-gradient(135deg, var(--soft-cyan), #FFF);
+            border: 3px solid var(--cyan);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 600px;
+            box-shadow: 0 15px 40px rgba(0, 188, 212, 0.25);
+            position: relative;
+            animation: fadeInUp 1s ease-out 1.5s both;
+        }
+
+        .heart-badge {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.4);
+            border: 3px solid white;
+        }
+
+        .big-number {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--cyan);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-description {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .messages-count {
+            font-size: 16px;
+            color: var(--primary-purple);
+            font-weight: 600;
+        }
+
+        .cover-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--primary-pink);
+            font-style: italic;
+            margin-top: 60px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 1.8s both;
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--text-gray);
+            opacity: 0.3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot:hover {
+            opacity: 0.6;
+            transform: scale(1.2);
+        }
+
+        .nav-dot.active {
+            background: var(--primary-pink);
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        /* Stats Grid Page */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-purple));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card.pink {
+            background: linear-gradient(135deg, #FFF 0%, var(--soft-pink) 100%);
+            border: 2px solid var(--primary-pink);
+        }
+
+        .stat-card.purple {
+            background: linear-gradient(135deg, #FFF 0%, var(--soft-purple) 100%);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .stat-card.cyan {
+            background: linear-gradient(135deg, #FFF 0%, var(--soft-cyan) 100%);
+            border: 2px solid var(--cyan);
+        }
+
+        .stat-value {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 20px 0 10px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .page-title::after {
+            content: '✨';
+            position: absolute;
+            right: 20px;
+            top: 0;
+            font-size: 32px;
+        }
+
+        .page-title::before {
+            content: '✨';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            font-size: 32px;
+        }
+
+        /* Emoji Showcase */
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .emoji-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .emoji-card:hover {
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-pink);
+        }
+
+        .emoji-large {
+            font-size: 64px;
+            margin-bottom: 15px;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .emoji-count {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 5px;
+        }
+
+        .emoji-label {
+            font-size: 12px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Word Cloud */
+        .word-cloud {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-purple));
+            border-radius: 25px;
+            padding: 50px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .word {
+            display: inline-block;
+            margin: 8px 12px;
+            font-weight: 600;
+            color: var(--primary-purple);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .word:hover {
+            color: var(--primary-pink);
+            transform: scale(1.2);
+        }
+
+        .word.size-1 { font-size: 14px; }
+        .word.size-2 { font-size: 18px; }
+        .word.size-3 { font-size: 24px; }
+        .word.size-4 { font-size: 32px; }
+        .word.size-5 { font-size: 40px; }
+
+        /* Story Section */
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            line-height: 1.8;
+        }
+
+        .story-paragraph {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .story-paragraph:first-letter {
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--primary-pink);
+            float: left;
+            line-height: 1;
+            margin-right: 8px;
+        }
+
+        /* Closing Page */
+        .closing-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .closing-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-style: italic;
+            color: var(--primary-pink);
+            line-height: 1.6;
+            margin-bottom: 60px;
+        }
+
+        .closing-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+        }
+
+        .closing-stat {
+            flex: 1;
+        }
+
+        .closing-number {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .closing-label {
+            font-size: 16px;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 48px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .stats-grid,
+            .emoji-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .date-card {
+                padding: 20px 30px;
+            }
+
+            .closing-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: var(--text-gray);
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            display: block;
+            font-size: 24px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" data-page="0"></div>
+        <div class="nav-dot" data-page="1"></div>
+        <div class="nav-dot" data-page="2"></div>
+        <div class="nav-dot" data-page="3"></div>
+        <div class="nav-dot" data-page="4"></div>
+        <div class="nav-dot" data-page="5"></div>
+        <div class="nav-dot" data-page="6"></div>
+    </div>
+
+    <!-- Page 1: Cover -->
+    <div class="page" id="page-0">
+        <div class="sparkles" style="top: 50px; right: 100px;">✨</div>
+        <div class="sparkles" style="top: 100px; right: 50px;">✨</div>
+        <div class="sparkles" style="top: 80px; right: 150px;">✨</div>
+
+        <div class="dots-pattern">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="cover-page">
+            <div class="heart-icon">♥</div>
+            <h1 class="main-title">SAMIA & AYAZ</h1>
+            <p class="subtitle">Our Story in Numbers & Hearts</p>
+            <div class="stars">★ ★ ★</div>
+
+            <div class="date-card">
+                <span class="date-icon">📅</span>
+                <div style="display: inline-block;">
+                    <div class="date-text">December 25, 2025</div>
+                    <div class="date-label">Our Beginning</div>
+                </div>
+            </div>
+
+            <div class="connector">to</div>
+
+            <div class="date-card purple">
+                <span class="date-icon">📅</span>
+                <div style="display: inline-block;">
+                    <div class="date-text">August 19, 2026</div>
+                    <div class="date-label">Our Journey Continues</div>
+                </div>
+            </div>
+
+            <div class="stats-main-card">
+                <div class="heart-badge">💕</div>
+                <div class="big-number">237</div>
+                <div class="stat-description">days of connection</div>
+                <div class="messages-count">💬 114,147 messages exchanged</div>
+            </div>
+
+            <div class="cover-quote">
+                Every number has a story,<br>
+                but ours has a meaning. 💕
+            </div>
+        </div>
+
+        <div class="clouds">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+
+        <div class="scroll-indicator">Scroll to explore</div>
+    </div>
+
+    <!-- Page 2: Stats Overview -->
+    <div class="page" id="page-1">
+        <div class="container">
+            <h2 class="page-title">Our Connection in Numbers</h2>
+            <div class="stats-grid" id="stats-grid">
+                <!-- Stats will be inserted by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Emoji Love Language -->
+    <div class="page" id="page-2">
+        <div class="container">
+            <h2 class="page-title">Your Emoji Love Language</h2>
+            <div class="emoji-grid" id="emoji-grid">
+                <!-- Emojis will be inserted by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Activity Patterns -->
+    <div class="page" id="page-3">
+        <div class="container">
+            <h2 class="page-title">When Love Comes Alive</h2>
+            <div class="chart-container">
+                <canvas id="hourly-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="monthly-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Word Cloud -->
+    <div class="page" id="page-4">
+        <div class="container">
+            <h2 class="page-title">Words of Love</h2>
+            <div class="word-cloud" id="word-cloud">
+                <!-- Words will be inserted by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Our Story -->
+    <div class="page" id="page-5">
+        <div class="container">
+            <h2 class="page-title">Our Story</h2>
+            <div class="story-content" id="story-content">
+                <!-- Story will be inserted by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: Closing -->
+    <div class="page" id="page-6">
+        <div class="sparkles" style="top: 50px; left: 100px;">✨</div>
+        <div class="sparkles" style="top: 100px; left: 50px;">✨</div>
+
+        <div class="closing-content">
+            <div class="closing-quote">
+                "Distance means so little<br>
+                when someone means so much."
+            </div>
+
+            <div class="closing-stats">
+                <div class="closing-stat">
+                    <div class="closing-number">114,147</div>
+                    <div class="closing-label">messages</div>
+                </div>
+                <div class="closing-stat">
+                    <div class="closing-number">237</div>
+                    <div class="closing-label">days</div>
+                </div>
+                <div class="closing-stat">
+                    <div class="closing-number">One</div>
+                    <div class="closing-label">beautiful connection</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clouds">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="magazine-data.js"></script>
+    <script src="magazine-app.js"></script>
+</body>
+</html>
